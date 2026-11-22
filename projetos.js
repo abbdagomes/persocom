@@ -297,9 +297,9 @@ const PROJETOS = [
     texto: 'Boca Boca é uma revista sobre restaurantes de imigrantes em São Paulo. Em equipe, criamos o conceito editorial, '
       + 'a identidade visual e o projeto gráfico da primeira edição, dedicada à América Latina, além do vídeo de '
       + 'apresentação da marca.',
-    // capa parada (o logo da capa do manual); passando o mouse, as bocas trocando do fim do vídeo (quadrado, igual ao card);
+    // capa parada (o adesivo da capa da revista, renderizado do Manual_BocaBoca.pdf, pág. 21, com o fundo verde alisado); passando o mouse, as bocas trocando do fim do vídeo (quadrado, igual ao card);
     // no topo da página, as bocas animadas
-    capa: 'projetos/boca-boca/capa.webp', video: 'projetos/boca-boca/bocas-trocando.mp4', videoTopo: 'projetos/boca-boca/bocas.mp4?v=2', link: '',
+    capa: 'projetos/boca-boca/capa-adesivo.webp', video: 'projetos/boca-boca/bocas-trocando.mp4', videoTopo: 'projetos/boca-boca/bocas.mp4?v=2', link: '',
     imagens: [
       // a revista inteira em 3D: flutua girando, clicando abre e dá pra folhear (revista3d.js; páginas tiradas do Issuu)
       { revista3d: { pasta: 'projetos/boca-boca/revista/', paginas: 100 },
