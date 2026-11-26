@@ -244,7 +244,28 @@ const PROJETOS = [
       { video: 'projetos/garotas-3d/azul.mp4?v=2', meia: true },
     ],
   },
-  // caixa Nike x MAD: entra quando tiver texto e imagens
+  {
+    id: 'mad-nike', categoria: '3d', ano: '2026', destaque: true, titulo: 'MAD x Nike', resumo: 'castelo 3D · Air Liquid Max',
+    texto: 'Castelo 3D modelado para a ação Air Liquid Max, da MAD com a Nike, apresentada na MadMag2, e impresso por Thiago Hattori. '
+      + 'A peça é ao mesmo tempo uma caixa, com o telhado que vira tampa, e uma mochila, usada nas costas. No editorial, o castelo '
+      + 'divide a cena com o Air Liquid Max, o custom em látex desenvolvido pela MAD com o estúdio @cecehamali.',
+    // fotos do editorial (André Iosolini, @iosolini), enviadas pela Ana; o crédito fica só na foto do topo (pedido dela)
+    // o tênis é da MAD com @cecehamali; o castelo foi modelado por ela e impresso por Thiago Hattori (@kyottori)
+    // capa e topo = o castelo nas costas do modelo (escolha da Ana)
+    capa: 'projetos/mad-nike/castelo-costas.webp', imagemTopo: 'projetos/mad-nike/castelo-costas.webp',
+    creditoTopo: 'foto: André Iosolini', link: '',
+    imagens: [
+      // o castelo fechado, como na foto: no CAIXA COM BOOLEAN.blend a tampa (com o telhado) fica levantada; aqui ela foi
+      // assentada na caixa só na memória (.claude/ferramentas/exportar_castelo_mad.py), sem a mulher de referência
+      { peca3d: { arquivo: 'projetos/mad-nike/castelo.glb?v=1', nome: 'o castelo', cor: '#5a5a62', contorno: false } },   // sem o contorno preto (pedido dela)
+      { secao: 'editorial' },
+      { src: 'projetos/mad-nike/castelo-cena.webp', ampliar: true },
+      { src: 'projetos/mad-nike/castelo-chao.webp', meia: true, ampliar: true },
+      { src: 'projetos/mad-nike/castelo-perto.webp', meia: true, ampliar: true },
+      // dos stories do Luiz Paes, dono da MAD (Downloads/AQMgmw7b8....mp4), sem o som
+      { video: 'projetos/mad-nike/bastidores.mp4', centro: true, legenda: 'bastidores · vídeo: Luiz Paes' },
+    ],
+  },
 
   // ---------------- DESIGN GRÁFICO ----------------
   {

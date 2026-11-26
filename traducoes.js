@@ -80,6 +80,11 @@ export const PROJETOS_EN = {
       + "visual identity and the graphic design of the first issue, dedicated to Latin America, as well as the brand's "
       + 'presentation video.',
   },
+  'mad-nike': {
+    texto: 'A 3D castle modeled for the Air Liquid Max drop by MAD and Nike, presented at MadMag2, and printed by Thiago Hattori. '
+      + 'The piece is both a box, with the roof working as its lid, and a backpack, worn on the back. In the editorial, the castle '
+      + 'shares the scene with the Air Liquid Max, the latex custom developed by MAD with the studio @cecehamali.',
+  },
   desenhos: { titulo: 'Drawings' },
   'emoji-lab': {
     texto: 'A series of 8 original emojis that take apart the classic emoji silhouette. Each piece is a digital collage between '
@@ -142,6 +147,10 @@ export const FRASES_EN = {
     'the 3D model with the shader: rotate it, drag the sun to change the light, see each shader layer and slide the bar down to see the topology',
   'animação: ela sentando': 'animation: her sitting down',
   'foto: UMS 458': 'photo: UMS 458',
+  'foto: André Iosolini': 'photo: André Iosolini',
+  'o castelo': 'the castle',
+  'editorial': 'editorial',
+  'bastidores · vídeo: Luiz Paes': 'behind the scenes · video: Luiz Paes',
   'em uso': 'in use',
   'a referência: ilustração de Akihito Tsukushi, Gears Maiden': 'the reference: illustration by Akihito Tsukushi, Gears Maiden',
   'o capacete': 'the helmet',

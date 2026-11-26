@@ -78,9 +78,13 @@ export function montarPeca3d(raiz, cfg) {
       const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
       g.translate(-centro.x, -centro.y, -centro.z);
       g.scale(esc, esc, esc);
-      const m = new THREE.MeshStandardMaterial({ map: o.material.map, envMap: ambiente, side: THREE.DoubleSide, ...(C.brilho[o.material.name] || C.brilho.padrao) });
+      // sem textura, a cor vem do projetos.js (cfg.cor): o castelo da MAD é impresso em preto
+      const m = new THREE.MeshStandardMaterial({ map: o.material.map, envMap: ambiente, side: THREE.DoubleSide, ...(C.brilho[o.material.name] || C.brilho.padrao),
+        ...(cfg.cor && !o.material.map ? { color: cfg.cor } : {}) });
       if (m.map) { m.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); texturas.push(m.map); }
-      giro.add(new THREE.Mesh(g, materialContorno), new THREE.Mesh(g, m));
+      // contorno: false no projetos.js tira o contorno preto (o castelo da MAD fica só com a luz)
+      if (cfg.contorno !== false) giro.add(new THREE.Mesh(g, materialContorno));
+      giro.add(new THREE.Mesh(g, m));
       geometrias.push(g); materiais.push(m);
     });
     aviso.hidden = true;
