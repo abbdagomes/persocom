@@ -85,6 +85,11 @@ export const PROJETOS_EN = {
       + 'The piece is both a box, with the roof working as its lid, and a backpack, worn on the back. In the editorial, the castle '
       + 'shares the scene with the Air Liquid Max, the latex custom developed by MAD with the studio @cecehamali.',
   },
+  'torea-flops': {
+    texto: '3D modeling and animation for Torea Flops, a flip-flop by DYINGINKYOTO. The pair was modeled with the details of the '
+      + "real product (the textured rubber sole, the straps and the brand's print) and became the centerpiece of a promotional "
+      + 'video: a rain of flip-flops built with a particle simulation in Blender. Sound by Sku (@skuaunicorn).',
+  },
   desenhos: { titulo: 'Drawings' },
   'emoji-lab': {
     texto: 'A series of 8 original emojis that take apart the classic emoji silhouette. Each piece is a digital collage between '
@@ -149,17 +154,17 @@ export const FRASES_EN = {
   'foto: UMS 458': 'photo: UMS 458',
   'foto: André Iosolini': 'photo: André Iosolini',
   'o castelo': 'the castle',
+  'equipe': 'team',
+  'as versões de cor do logo': 'the color versions of the logo',
+  'os chinelos': 'the flip-flops',
   'editorial': 'editorial',
   'bastidores · vídeo: Luiz Paes': 'behind the scenes · video: Luiz Paes',
   'em uso': 'in use',
   'a referência: ilustração de Akihito Tsukushi, Gears Maiden': 'the reference: illustration by Akihito Tsukushi, Gears Maiden',
   'o capacete': 'the helmet',
-  'profundidade': 'depth',
-  'o logo trocando letras por objetos da cidade (Juliana Nakashima)': 'the logo swapping letters for objects from the city (Juliana Nakashima)',
   'um filtro pra cada sentido: visão (vibrance), tato (bordas rasgadas), olfato (desfoque), audição (ruído) e paladar (vidro)':
     'a filter for each sense: sight (vibrance), touch (torn edges), smell (blur), hearing (noise) and taste (glass)',
   'cartazes de divulgação': 'promotional posters',
-  'motion dos cartazes (Juliana Nakashima)': 'poster motion (Juliana Nakashima)',
   'os bojos em gota: gota elongada (k, a) e em forma de gota (p, d)': 'the teardrop bowls: elongated teardrop (k, a) and teardrop shape (p, d)',
   'teste a Cynth: digite na janelinha — o ✕ fecha e ela volta em outra cor': 'try Cynth: type in the little window; the ✕ closes it and it comes back in another color',
   'o grid do TouchDesigner em 3D: perto do mouse as letras crescem e embaralham, e ele vira bloco / esfera e volta — arraste pra girar':

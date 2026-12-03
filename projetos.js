@@ -41,6 +41,7 @@ const DESENHOS = [];
 //                 vídeo no meio também vale: 'projetos/game-jam/giro.mp4'
 //   link        → botão "ver projeto" (itch.io, Behance...). Vazio = sem botão
 //   ano         → o ano do trabalho, que aparece no detalhe (sem ano, não aparece nada)
+//   equipe      → trabalho em grupo: os nomes separados por vírgula; aparecem embaixo do ano, com o rótulo "equipe"
 // ---------- vitrine 3D do Tony Matrimony (vitrine.js) ----------
 // personagens: id = nome dos arquivos em projetos/game-jam/3d/ (id.glb, icone-id.webp, rostos/id-expressao.webp)
 //   nome e frase aparecem em cima; "expressoes" = quais rostos esse personagem tem (os outros botões só tocam a animação)
@@ -266,10 +267,28 @@ const PROJETOS = [
       { video: 'projetos/mad-nike/bastidores.mp4', centro: true, legenda: 'bastidores · vídeo: Luiz Paes' },
     ],
   },
+  {
+    id: 'torea-flops', categoria: '3d', ano: '2026', titulo: 'Torea Flops', resumo: 'chinelo 3D · animação · DYINGINKYOTO',
+    texto: 'Modelagem 3D e animação para o Torea Flops, chinelo da marca DYINGINKYOTO. O par foi modelado com os detalhes do '
+      + 'produto real (a sola de borracha texturizada, as alças e a estampa da marca) e virou a peça central de um vídeo de '
+      + 'divulgação: uma chuva de chinelos feita com simulação de partículas no Blender. O som é de Sku (@skuaunicorn).',
+    // o vídeo do post da marca (Downloads/snapinsta-1796132514296.mp4), com o som do Sku (ela pediu pra deixar);
+    // capa = um quadro do vídeo (11 s). O 3D sai de Desktop/chinelos/CHINELO 3.blend com .claude/ferramentas/exportar_chinelos.py
+    // passando o mouse no card, toca um trecho mudo que já começa com os chinelos voando (3 s a 13 s do vídeo); no topo, o vídeo inteiro com som
+    capa: 'projetos/torea-flops/capa.webp', video: 'projetos/torea-flops/trecho.mp4', videoTopo: 'projetos/torea-flops/video.mp4', topoComSom: true,
+    posterTopo: 'projetos/torea-flops/capa.webp', link: '',
+    imagens: [
+      { peca3d: { arquivo: 'projetos/torea-flops/chinelos.glb?v=4', nome: 'os chinelos', contorno: false, materialDoArquivo: true, realista: true, ambiente: 0.5, inclinacao: 0.9 } },
+      // os posts da marca, lado a lado (carrosséis: proporcao corta o espaço em branco embaixo)
+      { instagram: 'https://www.instagram.com/p/DdkSlYfnBQX/', proporcao: 0.75, meia: true, inteiroCelular: true },
+      { instagram: 'https://www.instagram.com/p/DfGFZ-6nIKE/', proporcao: 1.25, meia: true, inteiroCelular: true },
+    ],
+  },
 
   // ---------------- DESIGN GRÁFICO ----------------
   {
     id: 'sinapse', categoria: 'design', ano: '2026', titulo: 'Sinapse', resumo: 'web · identidade',
+    equipe: 'Ana Beatriz, Sophia Rezende, Gabriela Nacif, Beatriz Sin, Dara Mielnik, Juliana Nakashima, Fernanda Casagrande',
     texto: 'Site colaborativo que propõe experimentar São Paulo pelos cinco sentidos. O nome vem da sinapse, a conexão entre '
       + 'neurônios por onde passam os impulsos nervosos: é assim que toda experiência sensorial acontece no corpo. Com imagens '
       + 'sobrepostas, um filtro visual para cada sentido e jogos interativos, a plataforma convida a misturar os estímulos como '
@@ -280,16 +299,17 @@ const PROJETOS = [
     capa: 'projetos/sinapse/capa.webp', video: 'projetos/sinapse/capa-troca.mp4',   // (o topo vai ser o motion novo da Ana — trocar aqui com videoTopo)
     link: 'https://sinapse-5s3w.vercel.app/', blocoBranco: true,
     imagens: [
-      { video: 'projetos/sinapse/logo-objetos.mp4', legenda: 'o logo trocando letras por objetos da cidade (Juliana Nakashima)' },
+      { video: 'projetos/sinapse/logo-objetos.mp4' },
       { src: 'projetos/sinapse/adesivos.webp?v=2', sangria: true },
       { video: 'projetos/sinapse/site.mp4', centro: true },
       { video: 'projetos/sinapse/placa-filtros.mp4', legenda: 'um filtro pra cada sentido: visão (vibrance), tato (bordas rasgadas), olfato (desfoque), audição (ruído) e paladar (vidro)' },
       { src: 'projetos/sinapse/cartazes.webp', legenda: 'cartazes de divulgação' },
-      { video: 'projetos/sinapse/cartazes.mp4', centro: true, legenda: 'motion dos cartazes (Juliana Nakashima)' },
+      { video: 'projetos/sinapse/cartazes.mp4', centro: true },
     ],
   },
   {
     id: 'cynth', categoria: 'design', ano: '2025', titulo: 'Cynth', resumo: 'tipografia · fonte display',
+    equipe: 'Ana Beatriz, Beatriz Sin',
     texto: 'Cynth é uma fonte display criada em dupla, com proporções expandidas, contraste forte de peso e contraformas em '
       + 'formato de gota (simples e alongadas). É uma família completa: caixa alta e baixa, numerais, acentos, pontuação '
       + 'e um conjunto grande de símbolos. A apresentação da fonte ganhou motion e peças interativas feitas no '
@@ -315,27 +335,25 @@ const PROJETOS = [
   },
   {
     id: 'revista-espm', categoria: 'design', ano: '2025', titulo: 'Boca Boca', resumo: 'revista · identidade',
+    equipe: 'Ana Beatriz, Beatriz Sin, Pietra Tiezzi, Sue Rocha',
     texto: 'Boca Boca é uma revista sobre restaurantes de imigrantes em São Paulo. Em equipe, criamos o conceito editorial, '
       + 'a identidade visual e o projeto gráfico da primeira edição, dedicada à América Latina, além do vídeo de '
       + 'apresentação da marca.',
-    // capa parada (o adesivo da capa da revista, renderizado do Manual_BocaBoca.pdf, pág. 21, com o fundo verde alisado); passando o mouse, as bocas trocando do fim do vídeo (quadrado, igual ao card);
-    // no topo da página, as bocas animadas
-    capa: 'projetos/boca-boca/capa-adesivo.webp', video: 'projetos/boca-boca/bocas-trocando.mp4', videoTopo: 'projetos/boca-boca/bocas.mp4?v=2', link: '',
+    // capa parada (o adesivo da capa da revista, renderizado do Manual_BocaBoca.pdf, pág. 21, com o fundo verde alisado);
+    // passando o mouse, as bocas trocando. No topo da página, o vídeo de apresentação com som (antes ficava no fim).
+    // Sem as páginas do manual (pedido dela): no lugar, a marca aplicada (outdoor, páginas abertas) e as cores do logo
+    capa: 'projetos/boca-boca/capa-adesivo.webp', video: 'projetos/boca-boca/bocas-trocando.mp4',
+    videoTopo: 'projetos/boca-boca/video.mp4', topoComSom: true, posterTopo: 'projetos/boca-boca/poster.webp?v=2', link: '',
     imagens: [
       // a revista inteira em 3D: flutua girando, clicando abre e dá pra folhear (revista3d.js; páginas tiradas do Issuu)
       { revista3d: { pasta: 'projetos/boca-boca/revista/', paginas: 100 },
         legenda: 'folheie a revista: clique pra abrir · clique nos lados, arraste ou use ← → pra virar · 2 cliques (ou a lupa) amplia pra ler' },
-      // páginas do manual da marca (clicando, abrem grandes — cartela.js)
-      { cartela: { formato: 'paginas', itens: [
-          { nome: 'conceituação · universo gráfico', src: 'projetos/boca-boca/pagina-08.webp' },
-          { nome: 'área de proteção e aplicações', src: 'projetos/boca-boca/pagina-11.webp' },
-          { nome: 'tagline e ícones', src: 'projetos/boca-boca/pagina-12.webp' },
-          { nome: 'elementos de apoio', src: 'projetos/boca-boca/pagina-13.webp' },
-          { nome: 'diagramação', src: 'projetos/boca-boca/pagina-26.webp' },
-        ] },
-        legenda: 'bastidores: páginas do manual do projeto gráfico — clique pra ver grande' },
+      // os mockups que a Ana mandou: o outdoor e as páginas abertas sobre o azul (sem o aviso do Windows do print)
+      { src: 'projetos/boca-boca/outdoor.webp', ampliar: true },
+      { src: 'projetos/boca-boca/paginas.webp?v=2', ampliar: true },   // tratada: níveis, mais cor e contraste (estava apagada)
+      // as 5 cores do logo, em vetor, do Manual_BocaBoca.pdf pág. 10 (sem a página em volta)
+      { src: 'projetos/boca-boca/logo-cores.webp', legenda: 'as versões de cor do logo' },
       { video: 'projetos/boca-boca/bocas-trocando.mp4', centro: true },
-      { video: 'projetos/boca-boca/video.mp4', som: true, poster: 'projetos/boca-boca/poster.webp?v=2', legenda: 'o vídeo de apresentação da marca e da revista (com som)' },
     ],
   },
 
@@ -824,6 +842,8 @@ function abrirProjeto(projetoId) {
         <div class="etiquetas">
           ${p.ano ? `<span class="etiqueta">${escapar(p.ano)}</span>` : ''}
         </div>
+        ${p.equipe ? `<div class="detalhe-equipe"><span class="detalhe-equipe-rotulo">${tr('equipe')}</span>`
+          + `<span class="detalhe-equipe-nomes">${p.equipe.split(',').map((n) => `<span class="detalhe-equipe-nome">${escapar(n.trim())}</span>`).join('<span class="detalhe-equipe-ponto"> · </span>')}</span></div>` : ''}
         <p class="detalhe-texto">${escapar(p.texto)}</p>
         ${p.link ? `<a class="pilula ver-projeto" href="${escapar(p.link)}" target="_blank" rel="noopener">${tr('ver projeto ↗')}</a>` : ''}
         ${lista.length ? `<button class="pilula rolar" data-rolar>⌄ ${tr('ver mais imagens')} (${lista.filter((m) => !m.secao).length})</button>` : ''}

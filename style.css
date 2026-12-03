@@ -469,6 +469,12 @@ body.sem-transicao *, body.sem-transicao *::before, body.sem-transicao *::after 
 }
 .etiqueta.forte { color: #1f2937; background: var(--c2); box-shadow: inset 0 0 0 1px var(--c1); }
 .detalhe-texto { color: #4b5563; line-height: 1.65; font-size: 14px; font-weight: 300; margin: 0 0 18px; }
+/* a equipe dos trabalhos em grupo: rótulo pequeno + nomes, separada do texto por uma linha fina */
+.detalhe-equipe { display: flex; flex-direction: column; gap: 4px; margin: -4px 0 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(107,114,128,.18); }
+.detalhe-equipe-rotulo { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #9ca3af; }
+.detalhe-equipe-nomes { font-size: 12px; font-weight: 600; line-height: 1.55; color: #374151; }
+.detalhe-equipe-ponto { color: #c3c8d0; font-weight: 400; }
+.detalhe-equipe-nome { white-space: nowrap; }   /* o nome não quebra no meio */
 .pilula.rolar { margin-top: 10px; animation: quica 1.6s ease-in-out infinite; }
 @keyframes quica { 50% { transform: translateY(3px); } }
 
@@ -944,6 +950,19 @@ body.sem-transicao *, body.sem-transicao *::before, body.sem-transicao *::after 
   box-shadow: 0 6px 16px rgba(60,70,90,.12), inset 0 0 0 1px rgba(255,255,255,.9);
 }
 .mosaico-tamanho input { width: min(40vw, 200px); accent-color: var(--c1, #94d3ec); }
+/* a barrinha das carinhas do sweet$asa (peca3d.js com cfg.caras), no mesmo jeito da do mosaico */
+.peca3d-caras {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px;
+  font: 500 10px 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #6b7280;
+  background: rgba(255,255,255,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(60,70,90,.12), inset 0 0 0 1px rgba(255,255,255,.9);
+}
+.peca3d-caras input { width: min(40vw, 220px); accent-color: var(--c1, #94d3ec); cursor: pointer; }
+@media (max-width: 720px) {
+  .peca3d-caras { left: 64px; right: 14px; transform: none; }
+  .peca3d-caras input { width: auto; flex: 1; min-width: 0; }
+}
 /* botão de tirar foto do mosaico + o "flash" */
 .mosaico-redondo.mosaico-foto { position: absolute; right: 18px; bottom: 16px; z-index: 2; }
 .mosaico-foto svg { width: 26px; height: 26px; color: #7d848d; }
@@ -1646,6 +1665,8 @@ body.projeto-aberto .idioma-botao, body.sobre-aberto .idioma-botao, body.pintand
 /* ---------- antes / depois com a barrinha (comparar.js) ---------- */
 .comparar { position: relative; overflow: hidden; line-height: 0; cursor: ew-resize; touch-action: pan-y; user-select: none; background: #fff; }
 .comparar img { display: block; width: 100%; height: auto; pointer-events: none; }
+.comparar-tela { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; pointer-events: none; }   /* comparação com vídeo */
+.comparar-fonte { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .comparar-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .comparar-barra {
   position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; translate: -1px 0; background: #fff;

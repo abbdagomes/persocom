@@ -2,6 +2,9 @@
 //  ANTES / DEPOIS (item { comparar: { antes, depois, rotuloAntes, rotuloDepois } } no projetos.js)
 //  Duas imagens do mesmo tamanho, uma por cima da outra: arrastar a barrinha mostra mais de uma ou de outra.
 //  Quando aparece na tela, a barrinha dá uma passeada sozinha pra pessoa entender que dá pra mexer.
+//  Também vale com vídeo: { comparar: { videoEmpilhado, rotuloAntes, rotuloDepois } } = UM vídeo com as duas versões
+//  uma em cima da outra (em cima = "antes", embaixo = "depois"). Ele é desenhado num canvas, então as duas metades
+//  ficam sempre no mesmo quadro (dois vídeos separados escorregam um do outro, principalmente no celular).
 // =====================================================================
 import { tr } from './idioma.js';
 const escapar = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,10 +17,13 @@ const CONFIG_COMPARAR = {
 
 export function montarComparar(raiz, cfg) {
   const C = CONFIG_COMPARAR;
+  const ehVideo = !!cfg.videoEmpilhado;
   raiz.innerHTML = `
-    <div class="comparar" style="--p:${C.inicio}%">
-      <img class="comparar-depois" src="${escapar(cfg.depois)}" alt="${escapar(cfg.rotuloDepois)}" draggable="false">
-      <img class="comparar-antes" src="${escapar(cfg.antes)}" alt="${escapar(cfg.rotuloAntes)}" draggable="false">
+    <div class="comparar${ehVideo ? ' com-video' : ''}" style="--p:${C.inicio}%">
+      ${ehVideo ? `<canvas class="comparar-tela" aria-hidden="true"></canvas>
+      <video class="comparar-fonte" src="${escapar(cfg.videoEmpilhado)}" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>`
+    : `<img class="comparar-depois" src="${escapar(cfg.depois)}" alt="${escapar(cfg.rotuloDepois)}" draggable="false">
+      <img class="comparar-antes" src="${escapar(cfg.antes)}" alt="${escapar(cfg.rotuloAntes)}" draggable="false">`}
       <span class="comparar-rotulo esquerda">${escapar(cfg.rotuloAntes)}</span>
       <span class="comparar-rotulo direita">${escapar(cfg.rotuloDepois)}</span>
       <div class="comparar-barra" role="slider" tabindex="0" aria-label="${tr('comparar as duas imagens')}"
@@ -26,11 +32,41 @@ export function montarComparar(raiz, cfg) {
   const caixa = raiz.querySelector('.comparar');
   const barra = caixa.querySelector('.comparar-barra');
 
+  let pAtual = C.inicio;
   function por(p) {
     p = Math.min(100, Math.max(0, p));
+    pAtual = p;
     caixa.style.setProperty('--p', `${p}%`);
     barra.setAttribute('aria-valuenow', Math.round(p));
+    if (ehVideo) desenhar();
     return p;
+  }
+
+  // ---------- com vídeo: o canvas mostra a metade de baixo ("depois") e, até a barrinha, a de cima ("antes") ----------
+  const tela = caixa.querySelector('.comparar-tela'), fonte = caixa.querySelector('.comparar-fonte');
+  const ctx = tela?.getContext('2d');
+  let quadro = 0, naTela = false;
+  function desenhar() {
+    if (!ehVideo || fonte.readyState < 2) return;
+    const w = fonte.videoWidth, h = fonte.videoHeight / 2;
+    if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
+    ctx.drawImage(fonte, 0, h, w, h, 0, 0, w, h);
+    const corte = w * pAtual / 100;
+    if (corte > 0) ctx.drawImage(fonte, 0, 0, corte, h, 0, 0, corte, h);
+  }
+  function rodar() {
+    desenhar();
+    if (naTela) quadro = requestAnimationFrame(rodar);
+  }
+  let obsVideo = null;
+  if (ehVideo) {
+    fonte.addEventListener('loadeddata', desenhar);
+    obsVideo = new IntersectionObserver(([e]) => {
+      naTela = e.isIntersecting;
+      cancelAnimationFrame(quadro);
+      if (naTela) { fonte.play().catch(() => {}); quadro = requestAnimationFrame(rodar); } else fonte.pause();
+    }, { rootMargin: '100px 0px' });
+    obsVideo.observe(caixa);
   }
   const pelaTela = (e) => {
     const r = caixa.getBoundingClientRect();
@@ -74,5 +110,10 @@ export function montarComparar(raiz, cfg) {
   }, { threshold: 0.6 });
   obs.observe(caixa);
 
-  return { destruir() { obs.disconnect(); pararPasseio(); } };
+  return {
+    destruir() {
+      obs.disconnect(); pararPasseio();
+      if (ehVideo) { obsVideo.disconnect(); naTela = false; cancelAnimationFrame(quadro); fonte.pause(); fonte.removeAttribute('src'); fonte.load(); }
+    },
+  };
 }
